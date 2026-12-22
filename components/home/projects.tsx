@@ -1,11 +1,11 @@
 import ProjectItem from './project'
 import ProjectList from './project-list'
-import FindrinkMock from './project-mocks/findrink'
-import NextLensMock from './project-mocks/next-lens'
-import NextSandboxMock from './project-mocks/next-sandbox'
-import OpenGraphMock from './project-mocks/open-graph'
-import OpenSlideMock from './project-mocks/open-slide'
-import SvglMock from './project-mocks/svgl'
+import FindrinkScene from './project-scenes/findrink'
+import NextLensScene from './project-scenes/next-lens'
+import NextSandboxScene from './project-scenes/next-sandbox'
+import OpenGraphScene from './project-scenes/open-graph'
+import OpenSlideScene from './project-scenes/open-slide'
+import SvglScene from './project-scenes/svgl'
 import { Project } from '@/lib/type'
 
 const projects: Project[] = [
@@ -19,39 +19,39 @@ const projects: Project[] = [
     title: 'open-slide',
     description: 'A slide framework built for agents.',
     url: 'https://open-slide.dev/',
-    preview: <OpenSlideMock />,
+    preview: <OpenSlideScene />,
   },
   {
     title: 'SVGL Raycast Extension',
     description: 'The Raycast extension to search SVG logos via svgl.',
     url: 'https://www.raycast.com/1weiho/svgl',
-    preview: <SvglMock />,
+    preview: <SvglScene />,
   },
   {
     title: 'Next Lens',
     description:
       'A CLI tool for Next.js App Router to scan and list API and Page routes.',
     url: 'https://next-lens.1wei.dev/',
-    preview: <NextLensMock />,
+    preview: <NextLensScene />,
   },
   {
     title: 'Open Graph Raycast Extension',
     description: 'Preview Open Graph meta tags of a website.',
     url: 'https://www.raycast.com/1weiho/open-graph',
-    preview: <OpenGraphMock />,
+    preview: <OpenGraphScene />,
   },
   {
     title: 'Next Sandbox',
     description:
       'A lightweight tool for testing and monitoring server actions in Next.js.',
     url: 'https://next-sandbox.1wei.dev/',
-    preview: <NextSandboxMock />,
+    preview: <NextSandboxScene />,
   },
   {
     title: 'Findrink',
     description: 'A menu search platform for bubble tea brands in Taiwan.',
     url: 'https://findrink.tw/',
-    preview: <FindrinkMock />,
+    preview: <FindrinkScene />,
   },
   // {
   //   title: 'rwdot',
