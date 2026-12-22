@@ -23,6 +23,16 @@ pnpm i
 pnpm dev
 ```
 
+## Analytics
+
+[PostHog](https://posthog.com) is initialized in `instrumentation-client.ts` and stays off unless a project token is set at build time. Copy the example file and fill in the token:
+
+```bash
+cp .env.example .env.local
+```
+
+Events go through the `/yw` rewrites in `next.config.ts`, so they are sent to this site's own domain.
+
 ## Image Optimization
 
 All images in the public folder utilize the [Image Modification](https://www.raycast.com/HelloImSteven/sips) Raycast Extension, using the `Optimize Images` command with a Power 60 parameter.
