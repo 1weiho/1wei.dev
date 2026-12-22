@@ -25,13 +25,13 @@ pnpm dev
 
 ## Analytics
 
-[PostHog](https://posthog.com) is initialized in `instrumentation-client.ts` and stays off unless a project token is set at build time:
+[PostHog](https://posthog.com) is initialized in `instrumentation-client.ts` and stays off unless a project token is set at build time. Copy the example file and fill in the token:
 
 ```bash
-NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
-# Optional, defaults to US Cloud. Use https://eu.i.posthog.com for EU Cloud.
-NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+cp .env.example .env.local
 ```
+
+Events go through the `/yw` rewrites in `next.config.ts`, so they are sent to this site's own domain.
 
 ## Image Optimization
 
