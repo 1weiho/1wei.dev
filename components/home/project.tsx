@@ -4,7 +4,7 @@ import Link from 'next/link'
 const ProjectItem = ({ title, description, url, preview }: Project) => {
   return (
     <Link className="group block" href={url} target="_blank">
-      <div className="rounded-2xl bg-neutral-100 p-3 transition-colors duration-300 group-hover:bg-neutral-200/70 md:p-4">
+      <div className="overflow-hidden rounded-2xl bg-neutral-100">
         {preview}
       </div>
 
