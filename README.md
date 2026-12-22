@@ -23,6 +23,16 @@ pnpm i
 pnpm dev
 ```
 
+## Analytics
+
+[PostHog](https://posthog.com) is initialized in `instrumentation-client.ts` and stays off unless a project token is set at build time:
+
+```bash
+NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
+# Optional, defaults to US Cloud. Use https://eu.i.posthog.com for EU Cloud.
+NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+```
+
 ## Image Optimization
 
 All images in the public folder utilize the [Image Modification](https://www.raycast.com/HelloImSteven/sips) Raycast Extension, using the `Optimize Images` command with a Power 60 parameter.
