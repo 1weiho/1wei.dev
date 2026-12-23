@@ -138,6 +138,12 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Keep the page still behind a modal. Padding stands in for the scrollbar, as
+     a backdrop doesn't cover a `scrollbar-gutter` */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+  }
   body {
     @apply bg-background text-foreground;
   }
