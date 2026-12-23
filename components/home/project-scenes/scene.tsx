@@ -1,7 +1,7 @@
 'use client'
 
 import { clamp, mod, type Vec2 } from './geometry'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type Ref } from 'react'
 
 export const WIDTH = 360
 export const HEIGHT = 240
@@ -39,7 +39,7 @@ const attributes = ({ d, stroke, width = 1.25, fill }: Mark) => ({
   fill: tone(fill),
 })
 
-const paint = (group: SVGGElement, marks: Mark[]) => {
+export const paint = (group: SVGGElement, marks: Mark[]) => {
   while (group.childElementCount < marks.length) {
     group.append(document.createElementNS(group.namespaceURI!, 'path'))
   }
@@ -50,6 +50,30 @@ const paint = (group: SVGGElement, marks: Mark[]) => {
     }
   })
 }
+
+/** A drawing as rendered markup, ready for `paint` to keep up to date. */
+export const Drawing = ({
+  ref,
+  marks,
+}: {
+  ref: Ref<SVGGElement>
+  marks: Mark[]
+}) => (
+  <g ref={ref} strokeLinecap="round" strokeLinejoin="round">
+    {marks.map((mark, i) => {
+      const { 'stroke-width': strokeWidth, ...rest } = attributes(mark)
+      // Engines may round trigonometry differently in the last digit
+      return (
+        <path
+          key={i}
+          strokeWidth={strokeWidth}
+          {...rest}
+          suppressHydrationWarning
+        />
+      )
+    })}
+  </g>
+)
 
 /**
  * Line drawing that rests until its card is hovered or focused, or scrolled
@@ -154,20 +178,7 @@ const Scene = ({ draw, period }: { draw: Draw; period: number }) => {
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       className="block w-full select-none"
     >
-      <g ref={groupRef} strokeLinecap="round" strokeLinejoin="round">
-        {draw(0, [0, 0]).map((mark, i) => {
-          const { 'stroke-width': strokeWidth, ...rest } = attributes(mark)
-          // Engines may round trigonometry differently in the last digit
-          return (
-            <path
-              key={i}
-              strokeWidth={strokeWidth}
-              {...rest}
-              suppressHydrationWarning
-            />
-          )
-        })}
-      </g>
+      <Drawing ref={groupRef} marks={draw(0, [0, 0])} />
     </svg>
   )
 }
