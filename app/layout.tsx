@@ -1,5 +1,6 @@
 import './globals.css'
 import Navbar from '@/components/navbar'
+import Snowfall from '@/components/snowfall'
 import { Analytics } from '@vercel/analytics/next'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
@@ -43,6 +44,7 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} ${GeistSerif.variable}`}
     >
       <body className="antialiased">
+        <Snowfall />
         <div className="container mx-auto px-6">
           <Navbar />
           {children}
