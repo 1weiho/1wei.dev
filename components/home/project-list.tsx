@@ -8,7 +8,14 @@ const arrowClassName =
   'flex size-10 items-center justify-center rounded-full border border-black/10 text-black transition-all duration-300 hover:bg-neutral-100 active:scale-95 disabled:pointer-events-none disabled:opacity-30'
 
 // Horizontal carousel on mobile, grid from `md` up
-const ProjectList = ({ children }: { children: React.ReactNode }) => {
+const ProjectList = ({
+  children,
+  more,
+}: {
+  children: React.ReactNode
+  /** Shown below the list, next to the arrows on mobile. */
+  more: React.ReactNode
+}) => {
   const trackRef = useRef<HTMLUListElement>(null)
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(true)
@@ -50,11 +57,12 @@ const ProjectList = ({ children }: { children: React.ReactNode }) => {
         {children}
       </ul>
 
-      <div className="mt-6 flex justify-end gap-3 md:hidden">
+      <div className="mt-6 flex items-center gap-3 md:mt-12 md:justify-center">
+        {more}
         <button
           type="button"
           aria-label="Previous project"
-          className={arrowClassName}
+          className={cn(arrowClassName, 'ml-auto md:hidden')}
           disabled={!canPrev}
           onClick={() => scrollByItem(-1)}
         >
@@ -63,7 +71,7 @@ const ProjectList = ({ children }: { children: React.ReactNode }) => {
         <button
           type="button"
           aria-label="Next project"
-          className={arrowClassName}
+          className={cn(arrowClassName, 'md:hidden')}
           disabled={!canNext}
           onClick={() => scrollByItem(1)}
         >

@@ -1,10 +1,15 @@
+import MoreProjects from './more-projects'
 import ProjectItem from './project'
 import ProjectList from './project-list'
+import ProjectRow from './project-row'
 import FindrinkScene from './project-scenes/findrink'
+import KeytoneScene from './project-scenes/keytone'
+import LinksScene from './project-scenes/links'
 import NextLensScene from './project-scenes/next-lens'
 import NextSandboxScene from './project-scenes/next-sandbox'
 import OpenGraphScene from './project-scenes/open-graph'
 import OpenSlideScene from './project-scenes/open-slide'
+import SkillsScene from './project-scenes/skills'
 import SvglScene from './project-scenes/svgl'
 import { Project } from '@/lib/type'
 
@@ -61,6 +66,29 @@ const projects: Project[] = [
   // },
 ]
 
+/** Listed in the "More" dialog. */
+const moreProjects: Project[] = [
+  {
+    title: 'Keytone',
+    description:
+      'A 3D keyboard playground with real typing sounds and dynamic lighting.',
+    url: 'https://keytone.1wei.dev/',
+    preview: <KeytoneScene />,
+  },
+  {
+    title: 'Skills',
+    description: 'A collection of my agent skills.',
+    url: 'https://github.com/1weiho/skills',
+    preview: <SkillsScene />,
+  },
+  {
+    title: 'Links',
+    description: 'A collection of links to design, tools, infra and UI.',
+    url: 'https://links.1wei.dev/',
+    preview: <LinksScene />,
+  },
+]
+
 const Projects = () => {
   return (
     <div className="md:mt-40 mt-20">
@@ -68,7 +96,17 @@ const Projects = () => {
         Projects
       </h2>
 
-      <ProjectList>
+      <ProjectList
+        more={
+          <MoreProjects>
+            {moreProjects.map((project) => (
+              <li key={project.url}>
+                <ProjectRow {...project} />
+              </li>
+            ))}
+          </MoreProjects>
+        }
+      >
         {projects.map((project) => (
           <li
             key={project.url}
