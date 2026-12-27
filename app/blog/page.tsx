@@ -1,5 +1,7 @@
 import { posts } from './posts'
+import PageHeader from '@/components/page-header'
 import Post from '@/components/post'
+import YearSection from '@/components/year-section'
 import { generateOgImageUrl } from '@/lib/utils'
 import { Metadata } from 'next'
 
@@ -29,27 +31,24 @@ const Blog = () => {
   const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a))
 
   return (
-    <div className="mt-20 md:mt-32 pb-20">
-      <h1 className="font-serif text-3xl text-black">Blog</h1>
-      <h2 className="mt-1 text-gray-500 text-sm">
-        Try to develop the habit of writing articles.
-      </h2>
+    <div className="mt-20 pb-20 md:mt-32">
+      <PageHeader
+        title="Blog"
+        description="Try to develop the habit of writing articles."
+      />
 
       <div className="mt-12 space-y-12">
         {years.map((year) => (
-          <div key={year}>
-            <h3 className="text-4xl text-black/30 font-serif">{year}</h3>
-            <ul className="divide-y divide-black/10">
-              {postsByYear[year]
-                .sort(
-                  (a, b) =>
-                    new Date(b.date).getTime() - new Date(a.date).getTime(),
-                )
-                .map((post) => (
-                  <Post key={post.slug} {...post} />
-                ))}
-            </ul>
-          </div>
+          <YearSection key={year} year={year}>
+            {postsByYear[year]
+              .sort(
+                (a, b) =>
+                  new Date(b.date).getTime() - new Date(a.date).getTime(),
+              )
+              .map((post) => (
+                <Post key={post.slug} {...post} />
+              ))}
+          </YearSection>
         ))}
       </div>
     </div>

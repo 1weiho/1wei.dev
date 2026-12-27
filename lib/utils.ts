@@ -1,5 +1,12 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+// Without this, `text-title` reads as a color and drops `text-black`
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: { text: ['display', 'title', 'heading', 'subheading'] },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

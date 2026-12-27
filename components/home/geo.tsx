@@ -4,15 +4,15 @@ import Balancer from 'react-wrap-balancer'
 
 const Geo = () => {
   return (
-    <div className="flex flex-col items-center md:mt-28 py-32 md:py-40">
+    <div className="flex flex-col items-center py-24 md:py-40">
       <Earth />
-      <div className="max-w-[500px] text-center mt-10 md:mt-14">
+      <div className="max-w-[500px] text-center mt-8 md:mt-10">
         <Balancer>
           If you don’t know where Taiwan is, here’s a little reference for you,
           I live here :)
         </Balancer>
       </div>
-      <UTC8Clock className="mt-6" />
+      <UTC8Clock className="mt-4" />
     </div>
   )
 }

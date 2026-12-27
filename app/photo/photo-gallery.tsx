@@ -1,5 +1,6 @@
 'use client'
 
+import PageHeader from '@/components/page-header'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import {
   Map,
@@ -48,8 +49,10 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
             originEl: container,
             caption: (
               <div className="bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
-                <p className="font-medium">{image.description}</p>
-                <p className="text-sm text-white/70">{image.date}</p>
+                <p>{image.description}</p>
+                <p className="mt-1 font-mono text-xs text-white/70 tabular-nums">
+                  {image.date}
+                </p>
               </div>
             ),
           },
@@ -81,9 +84,9 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
 
   return (
     <div>
-      {/* View Mode Toggle */}
-      <div className="flex justify-start mt-6 mb-8">
-        <div className="relative inline-flex items-center rounded-full bg-black/5 p-0.5">
+      <PageHeader title="Photo" description="Some memories I want to cherish.">
+        {/* View Mode Toggle */}
+        <div className="relative inline-flex shrink-0 items-center rounded-full bg-black/5 p-0.5">
           <div
             className={`absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-white shadow-sm ring-1 ring-black/10 transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] ${
               viewMode === 'grid' ? 'left-0.5' : 'left-1/2'
@@ -95,7 +98,7 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
             className={`relative z-10 flex items-center justify-center px-4 py-1.5 rounded-full transition-colors duration-200 ${
               viewMode === 'grid'
                 ? 'text-black'
-                : 'text-gray-400 hover:text-gray-600'
+                : 'text-muted-foreground hover:text-black'
             }`}
             aria-label="Grid view"
           >
@@ -107,18 +110,18 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
             className={`relative z-10 flex items-center justify-center px-4 py-1.5 rounded-full transition-colors duration-200 ${
               viewMode === 'map'
                 ? 'text-black'
-                : 'text-gray-400 hover:text-gray-600'
+                : 'text-muted-foreground hover:text-black'
             }`}
             aria-label="Map view"
           >
             <MapIcon className="size-4" />
           </button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Grid View */}
       {viewMode === 'grid' && (
-        <div className="mt-8 grid md:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+        <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3 xl:grid-cols-4">
           {[...images].reverse().map((image, index) => (
             <div key={index} className="group">
               <button
@@ -138,14 +141,14 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
                   />
                 </AspectRatio>
               </button>
-              <div className="flex justify-between text-xs text-gray-500 mt-1">
-                <p className="tabular-nums">{image.date}</p>
+              <div className="mt-3 flex justify-between font-mono text-xs text-muted-foreground tabular-nums">
+                <p>{image.date}</p>
                 {image.latitude && image.longitude && (
                   <button
                     onClick={() => handleLocationClick(image)}
-                    className="hover:text-gray-700 hover:underline transition-colors"
+                    className="hover:text-black hover:underline transition-colors"
                   >
-                    {image.latitude},{image.longitude}
+                    {image.latitude.toFixed(4)}, {image.longitude.toFixed(4)}
                   </button>
                 )}
               </div>
@@ -156,7 +159,7 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
 
       {/* Map View */}
       {viewMode === 'map' && (
-        <div className="mt-8 h-[calc(100dvh-23.5rem)] md:h-[calc(100dvh-26.5rem)] min-h-[500px] rounded-lg overflow-hidden border">
+        <div className="mt-12 h-[calc(100dvh-22.25rem)] md:h-[calc(100dvh-25.5rem)] min-h-[500px] rounded-lg overflow-hidden border">
           <Map center={calculateCenter()} zoom={4}>
             <MapControls showZoom showFullscreen />
             <PhotoMarkers
@@ -289,15 +292,13 @@ function PhotoMarkers({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
 
-            <div className="absolute bottom-0 left-0 right-0 p-5 flex flex-col justify-end gap-1.5 text-white transform transition-transform duration-500 group-hover:translate-y-[-4px]">
-              <div className="flex items-center justify-between opacity-80 mix-blend-screen">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/90">
-                  {activeImage.date.replace(/-/g, '.')}
-                </span>
-              </div>
-              <h3 className="font-medium text-lg leading-tight tracking-wider text-white drop-shadow-md">
+            <div className="absolute bottom-0 left-0 right-0 p-5 flex flex-col justify-end gap-1 text-white transform transition-transform duration-500 group-hover:translate-y-[-4px]">
+              <h3 className="text-base text-white drop-shadow-md">
                 {activeImage.description}
               </h3>
+              <p className="font-mono text-xs text-white/70 tabular-nums">
+                {activeImage.date}
+              </p>
             </div>
 
             <button

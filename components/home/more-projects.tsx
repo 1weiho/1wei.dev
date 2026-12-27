@@ -46,14 +46,15 @@ const MoreProjects = ({ children }: { children: React.ReactNode }) => {
         <div className="flex shrink-0 items-center justify-between px-6 pt-6 pb-4 md:px-8 md:pt-8">
           <h2
             id="more-projects-title"
-            className="font-serif text-2xl text-black"
+            className="font-serif text-heading text-black"
           >
             More projects
           </h2>
           <button
             type="button"
             aria-label="Close"
-            className="-mr-2 flex size-10 items-center justify-center rounded-full text-black transition-all duration-300 hover:bg-neutral-100 active:scale-95"
+            // Puts the cross itself, not its hit area, on the right margin
+            className="-mr-4 flex size-10 items-center justify-center rounded-full text-black transition-all duration-300 hover:bg-neutral-100 active:scale-95"
             onClick={() => dialogRef.current?.close()}
           >
             <X className="size-4" />

@@ -3,10 +3,9 @@ import BuyMeACoffee from '@/components/svg/buy-me-a-coffee'
 import Github from '@/components/svg/github'
 import X from '@/components/svg/x'
 import Link from 'next/link'
-import Balancer from 'react-wrap-balancer'
 
 const linkClassName =
-  'flex items-center gap-2 hover:text-black duration-300 group text-sm md:text-base'
+  'flex items-center gap-2 hover:text-black duration-300 group text-sm'
 
 const iconClassName =
   'size-5 md:size-4 grayscale-0 md:grayscale opacity-100 md:opacity-50 transition-all duration-300 md:group-hover:grayscale-0 md:group-hover:opacity-100'
@@ -19,16 +18,15 @@ const Hero = () => {
     <div>
       <HeroIdentity />
 
-      <div className="mt-6 md:mt-10 max-w-[900px] text-sm md:text-base">
-        <Balancer>
-          I am currently a backend developer at Microprogram, where we have
-          built a world-class public bike-sharing system in Taiwan. I have a
-          passion for exploring new frontend and backend technologies, and I am
-          deeply inspired by beautiful and innovative designs.
-        </Balancer>
-      </div>
+      <p className="mt-6 max-w-2xl text-pretty">
+        I am currently a backend developer at Microprogram, where we have built
+        a <span className="whitespace-nowrap">world-class</span> public
+        bike-sharing system in Taiwan. I have a passion for exploring new
+        frontend and backend technologies, and I am deeply inspired by beautiful
+        and innovative designs.
+      </p>
 
-      <div className="mt-8 flex gap-6 md:gap-8 items-center">
+      <div className="mt-8 flex items-center gap-6">
         <Link
           href="https://x.com/1weiho"
           target="_blank"
