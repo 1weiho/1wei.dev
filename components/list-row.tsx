@@ -6,7 +6,7 @@ interface ListRowProps {
 /** Entry of a yearly list, its date sits on the baseline of the title. */
 const ListRow = ({ date, children }: ListRowProps) => {
   return (
-    <li className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+    <li className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
       <div className="min-w-0">{children}</div>
       <time
         dateTime={date}
