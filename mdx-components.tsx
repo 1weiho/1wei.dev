@@ -8,7 +8,7 @@ import type { MDXComponents } from 'mdx/types'
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     wrapper: ({ children }) => (
-      <article className="prose mx-auto my-20 md:my-28 prose-headings:font-serif prose-headings:text-4xl prose-headings:font-normal prose-headings:tracking-tight prose-p:my-6 prose-p:leading-7 md:prose-p:my-8 md:prose-p:leading-8 prose-img:rounded-lg prose-img:ring-1 prose-img:ring-black/5 prose-hr:border-black/10">
+      <article className="prose mx-auto my-20 md:my-32 prose-headings:font-serif prose-headings:font-normal prose-headings:text-balance prose-h2:mb-8 prose-h2:text-title prose-h3:mt-12 prose-h3:mb-4 prose-h3:text-heading prose-h4:mt-8 prose-h4:mb-2 prose-h4:text-subheading prose-p:my-6 prose-p:leading-7 prose-li:leading-7 prose-img:rounded-lg prose-img:ring-1 prose-img:ring-black/5 prose-hr:border-black/10">
         <SectionTitle />
         {children}
       </article>
@@ -47,7 +47,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       return (
         <code
           {...props}
-          className="relative rounded-md px-[0.4em] py-[0.2em] font-mono text-[0.9em] font-medium before:content-none after:content-none border"
+          className="relative rounded-md px-[0.4em] py-[0.2em] font-mono text-[0.875em] font-normal before:content-none after:content-none border"
           style={{
             backgroundColor: 'hsl(0 0% 97%)',
             borderColor: 'hsl(0 0% 89%)',

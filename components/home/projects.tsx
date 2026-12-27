@@ -91,10 +91,8 @@ const moreProjects: Project[] = [
 
 const Projects = () => {
   return (
-    <div className="md:mt-40 mt-20">
-      <h2 className="mt-16 text-3xl md:text-4xl text-black font-serif">
-        Projects
-      </h2>
+    <div className="mt-24 md:mt-40">
+      <h2 className="font-serif text-title text-black">Projects</h2>
 
       <ProjectList
         more={

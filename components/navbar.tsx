@@ -177,14 +177,14 @@ const Navbar = () => {
                       href={link.path}
                       target={link.external ? '_blank' : undefined}
                       aria-current={active ? 'page' : undefined}
-                      className="group flex w-fit items-start gap-4 py-1.5 text-black transition-colors duration-300 md:gap-6 md:group-hover/list:text-black/25 md:hover:text-black!"
+                      className="group flex w-fit items-baseline gap-4 py-1.5 text-black transition-colors duration-300 md:gap-6 md:group-hover/list:text-black/25 md:hover:text-black!"
                     >
-                      <span className="mt-1.5 font-mono text-xs text-black/40 tabular-nums md:mt-3 md:text-sm">
+                      <span className="font-mono text-xs text-muted-foreground tabular-nums">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={cn(
-                          'flex items-center gap-3 font-serif text-5xl leading-none transition-transform duration-500 group-hover:translate-x-2 md:text-7xl',
+                          'flex items-center gap-3 font-serif text-display transition-transform duration-500 group-hover:translate-x-2',
                           EASING,
                         )}
                       >
@@ -246,9 +246,10 @@ const Navbar = () => {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
-          className="pointer-events-auto flex h-9 items-center gap-2.5 font-mono text-sm transition-colors duration-300 hover:text-black aria-expanded:text-black md:text-base"
+          className="pointer-events-auto flex h-9 items-center flex-row-reverse gap-2.5 font-mono text-sm transition-colors duration-300 hover:text-black aria-expanded:text-black"
         >
-          {/* Two bars that cross into an X */}
+          {/* Two bars that cross into an X. They hold the right margin, so the
+              label can change width without leaving a gap */}
           <span aria-hidden className="relative size-3.5">
             <span
               className={cn(
@@ -270,7 +271,7 @@ const Navbar = () => {
           <span className="relative h-5 overflow-hidden leading-5">
             <span
               className={cn(
-                'flex flex-col transition-transform duration-500 motion-reduce:transition-none',
+                'flex flex-col items-end transition-transform duration-500 motion-reduce:transition-none',
                 EASING,
                 open && '-translate-y-1/2',
               )}

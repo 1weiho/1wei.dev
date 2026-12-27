@@ -1,5 +1,7 @@
 import { talks } from './talks'
+import PageHeader from '@/components/page-header'
 import Talk from '@/components/talk'
+import YearSection from '@/components/year-section'
 import { generateOgImageUrl } from '@/lib/utils'
 import { Metadata } from 'next'
 
@@ -29,27 +31,24 @@ const TalkPage = () => {
   const years = Object.keys(talksByYear).sort((a, b) => Number(b) - Number(a))
 
   return (
-    <div className="mt-20 md:mt-32 pb-20">
-      <h1 className="font-serif text-3xl text-black">Talk</h1>
-      <h2 className="mt-1 text-gray-500 text-sm">
-        Sharing what I have learned on stage.
-      </h2>
+    <div className="mt-20 pb-20 md:mt-32">
+      <PageHeader
+        title="Talk"
+        description="Sharing what I have learned on stage."
+      />
 
       <div className="mt-12 space-y-12">
         {years.map((year) => (
-          <div key={year}>
-            <h3 className="text-4xl text-black/30 font-serif">{year}</h3>
-            <ul className="divide-y divide-black/10">
-              {talksByYear[year]
-                .sort(
-                  (a, b) =>
-                    new Date(b.date).getTime() - new Date(a.date).getTime(),
-                )
-                .map((talk) => (
-                  <Talk key={talk.title} {...talk} />
-                ))}
-            </ul>
-          </div>
+          <YearSection key={year} year={year}>
+            {talksByYear[year]
+              .sort(
+                (a, b) =>
+                  new Date(b.date).getTime() - new Date(a.date).getTime(),
+              )
+              .map((talk) => (
+                <Talk key={talk.title} {...talk} />
+              ))}
+          </YearSection>
         ))}
       </div>
     </div>

@@ -99,7 +99,7 @@ const HeroIdentity = () => {
     <>
       <div
         ref={rowRef}
-        className="flex items-center gap-4 md:gap-8 mt-20 md:mt-32"
+        className="flex items-center gap-4 md:gap-6 mt-20 md:mt-32"
       >
         <div
           ref={avatarRef}
@@ -115,10 +115,10 @@ const HeroIdentity = () => {
             />
           </ViewTransition>
         </div>
-        <h1 className="text-2xl md:text-3xl text-black">你好 👋</h1>
+        <h1 className="text-title text-black">你好 👋</h1>
       </div>
 
-      <h2 className="mt-8 md:mt-16 text-3xl md:text-4xl text-black font-serif">
+      <h2 className="mt-8 md:mt-12 font-serif text-title text-black">
         <span
           ref={nameRef}
           className={cn(
@@ -166,7 +166,7 @@ const HeroIdentity = () => {
             </div>
             <span
               ref={dockNameRef}
-              className="inline-block origin-top-left leading-none text-2xl text-black font-serif"
+              className="inline-block origin-top-left font-serif text-subheading leading-none text-black"
             >
               Yiwei
             </span>
